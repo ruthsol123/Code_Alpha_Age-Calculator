@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Age Calculator</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+background:linear-gradient(135deg,#6a11cb,#2575fc);
+}
+
+.container{
+background:white;
+padding:30px;
+border-radius:12px;
+width:90%;
+max-width:450px;
+text-align:center;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h1{
+margin-bottom:20px;
+}
+
+.inputs{
+display:flex;
+gap:10px;
+margin-bottom:15px;
+}
+
+.inputs input,
+.inputs select{
+width:100%;
+padding:10px;
+font-size:16px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+button{
+width:100%;
+padding:10px;
+font-size:16px;
+background:#2575fc;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1a5ed8;
+}
+
+.result{
+margin-top:20px;
+font-size:18px;
+font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Age Calculator</h1>
+
+<div class="inputs">
+
+<input type="number" id="day" placeholder="Day" min="1" max="31">
+
+<select id="month">
+<option value="">Month</option>
+<option value="0">January</option>
+<option value="1">February</option>
+<option value="2">March</option>
+<option value="3">April</option>
+<option value="4">May</option>
+<option value="5">June</option>
+<option value="6">July</option>
+<option value="7">August</option>
+<option value="8">September</option>
+<option value="9">October</option>
+<option value="10">November</option>
+<option value="11">December</option>
+</select>
+
+<select id="year">
+<option value="">Year</option>
+</select>
+
+</div>
+
+<button onclick="calculateAge()">Calculate Age</button>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<script>
+
+/* Generate Year Dropdown (2026 → 150 years back) */
+
+let yearSelect = document.getElementById("year");
+let currentYear = 2026;
+
+for(let i=currentYear; i>=currentYear-150; i--){
+let option = document.createElement("option");
+option.value = i;
+option.text = i;
+yearSelect.appendChild(option);
+}
+
+function calculateAge(){
+
+let day = document.getElementById("day").value;
+let month = document.getElementById("month").value;
+let year = document.getElementById("year").value;
+
+if(day==="" || month==="" || year===""){
+document.getElementById("result").innerHTML="Please enter full birth date";
+return;
+}
+
+let birth = new Date(year, month, day);
+let today = new Date();
+
+let years = today.getFullYear() - birth.getFullYear();
+let months = today.getMonth() - birth.getMonth();
+let days = today.getDate() - birth.getDate();
+
+if(days < 0){
+months--;
+days += new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+}
+
+if(months < 0){
+years--;
+months += 12;
+}
+
+document.getElementById("result").innerHTML =
+`You are ${years} years, ${months} months and ${days} days old`;
+
+}
+
+</script>
+
+</body>
+</html>
